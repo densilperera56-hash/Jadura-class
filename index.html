@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ජදුර ඉතිහාසය පන්තිය</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    function applyTailwindTheme() {
+      if (typeof window.tailwind !== 'undefined') {
+        window.tailwind.config = {
+          theme: {
+            extend: {
+              fontFamily: {
+                sinhala: ['"Noto Sans Sinhala"', 'sans-serif'],
+              },
+              colors: {
+                heritage: {
+                  50: '#eef2ff',
+                  100: '#e0e7ff',
+                  200: '#c7d2fe',
+                  300: '#a5b4fc',
+                  400: '#818cf8',
+                  500: '#6366f1',
+                  600: '#4f46e5',
+                  700: '#4338ca',
+                  800: '#3730a3',
+                  900: '#312e81',
+                  950: '#1e1b4b',
+                },
+              },
+            },
+          },
+        };
+      }
+    }
+    applyTailwindTheme();
+    window.addEventListener('load', applyTailwindTheme);
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans Sinhala', sans-serif;
+    }
+    .heritage-bg-canvas {
+      background-color: #eef2ff;
+    }
+    .sigiriya-bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-color: #1e1b4b;
+      background-image:
+        linear-gradient(
+          135deg,
+          rgba(79, 70, 229, 0.22) 0%,
+          rgba(6, 182, 212, 0.16) 45%,
+          rgba(245, 158, 11, 0.16) 100%
+        ),
+        url("https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Sigiriya_%28141688197%29.jpeg/1280px-Sigiriya_%28141688197%29.jpeg");
+      background-size: cover, cover;
+      background-position: center, center;
+      background-repeat: no-repeat, no-repeat;
+      filter: contrast(1.08) saturate(1.2) brightness(0.95);
+      opacity: 1;
+      overflow: hidden;
+    }
+    .sigiriya-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 1.2s ease-in-out;
+    }
+    .sigiriya-bg-img.is-active {
+      opacity: 1;
+    }
+    #snowfall-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
+      animation-name: snowfall-fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      will-change: transform;
+    }
+    @keyframes snowfall-fall {
+      0% {
+        transform: translate3d(0, -10px, 0);
+      }
+      50% {
+        transform: translate3d(var(--drift, 24px), 52vh, 0);
+      }
+      100% {
+        transform: translate3d(calc(var(--drift, 24px) * -0.4), 106vh, 0);
+      }
+    }
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e0e7ff;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #4f46e5;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #312e81;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      #snowfall-layer,
+      #main-header,
+      #main-footer,
+      #toast-container,
+      .no-print {
+        display: none !important;
+      }
+      #app-root {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      #monthly-fee-report-print-area {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+      table {
+        page-break-inside: auto;
+      }
+      tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col heritage-bg-canvas text-slate-800 antialiased selection:bg-indigo-200 selection:text-indigo-950 relative overflow-x-hidden">
+  <div id="bg-slideshow-layer" aria-hidden="true" class="sigiriya-bg-layer">
+    <img
+      src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Sigiriya_%28141688197%29.jpeg/1280px-Sigiriya_%28141688197%29.jpeg"
+      alt="සීගිරිය - ඓතිහාසික උරුමය"
+      class="sigiriya-bg-img is-active"
+      loading="eager"
+      referrerpolicy="no-referrer"
+      onerror="this.dataset.broken='1'; this.style.display='none';"
+    />
+    <img
+      src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Polonnaruwa_Vatadage.jpg/1280px-Polonnaruwa_Vatadage.jpg"
+      alt="පොළොන්නරු වටදාගෙය"
+      class="sigiriya-bg-img"
+      loading="eager"
+      referrerpolicy="no-referrer"
+      onerror="this.dataset.broken='1'; this.style.display='none';"
+    />
+    <img
+      src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Samadhi_Buddha_Statue_in_Anuradhapura.jpg/1280px-Samadhi_Buddha_Statue_in_Anuradhapura.jpg"
+      alt="සමාධි බුද්ධ ප්‍රතිමාව - අනුරාධපුර"
+      class="sigiriya-bg-img"
+      loading="eager"
+      referrerpolicy="no-referrer"
+      onerror="this.dataset.broken='1'; this.style.display='none';"
+    />
+    <img
+      src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Abhayagiri_Dagoba_Anuradhapura_Sri_Lanka.jpg/1280px-Abhayagiri_Dagoba_Anuradhapura_Sri_Lanka.jpg"
+      alt="අභයගිරි දාගැබ - අනුරාධපුර"
+      class="sigiriya-bg-img"
+      loading="eager"
+      referrerpolicy="no-referrer"
+      onerror="this.dataset.broken='1'; this.style.display='none';"
+    />
+  </div>
+
+  <!-- Snowfall Overlay Layer -->
+  <div id="snowfall-layer" aria-hidden="true"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- Top Navigation Bar -->
+  <header id="main-header" class="relative z-20 sticky top-0 bg-gradient-to-r from-indigo-950 via-indigo-900 to-cyan-900 text-white border-b border-indigo-400/40 shadow-md">
+    <div class="w-full max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-3.5 flex items-center justify-between gap-3">
+      <div id="header-left-slot" class="flex items-center gap-2">
+        <button
+          id="header-back-btn"
+          type="button"
+          onclick="openGradeSelection()"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border bg-amber-400 text-indigo-950 border-amber-300 hover:bg-amber-300 transition-all cursor-pointer flex items-center gap-1.5 shadow-xs"
+        >
+          <span>←</span>
+          <span>Back</span>
+        </button>
+      </div>
+
+      <nav class="flex items-center gap-2">
+        <button
+          id="nav-student"
+          type="button"
+          onclick="openStudentView(state.selectedGrade || '10')"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border bg-gradient-to-r from-cyan-400 to-teal-400 text-slate-950 border-cyan-200 shadow-xs transition-all cursor-pointer flex items-center gap-1.5"
+        >
+          <span>ශිෂ්‍ය තොරතුරු</span>
+        </button>
+        <button
+          id="nav-admin"
+          type="button"
+          onclick="navigateTo('admin')"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border bg-gradient-to-r from-amber-400 to-orange-400 text-indigo-950 border-amber-200 hover:from-amber-300 hover:to-orange-300 transition-all cursor-pointer flex items-center gap-1.5"
+        >
+          <span>Admin</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main id="app-root" class="relative z-10 flex-1 w-full max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-6 sm:py-8">
+    <!-- Dynamic views render here -->
+  </main>
+
+  <!-- Footer -->
+  <footer id="main-footer" class="relative z-10 mt-auto border-t border-indigo-300 bg-gradient-to-r from-indigo-950 via-violet-950 to-cyan-950 text-white shadow-inner">
+    <div class="w-full max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-xs text-indigo-100">
+      <p class="font-extrabold tracking-wide text-amber-300">HISTORY - DENSIL SAMARASINGHA</p>
+      <p class="font-extrabold tracking-wide text-cyan-300">MOBILE : 0705908431</p>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================================
+       1. CONSTANTS, FIXED CLASS SCHEDULE & STATE MANAGEMENT
+       ========================================================================= */
+    const STORAGE_KEY = 'jadūra_history_class_data_v1';
+    const ADMIN_PIN_DEFAULT = '19931031';
+    const DAILY_FEE_AMOUNT = 250;
+    const MONTHLY_CARD_FEE_AMOUNT = 1000;
+    const INSTITUTE_FEE_RATE = 0.20;
+    const LIVE_SYNC_INTERVAL_MS = 60000;
+    const DEFAULT_SHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyzQMlDcMK_tvSsfPVWmWAvUFtaBC9fWN1zUDxjVkBGD_b638-6OYUdYf_6rInghJpLmA/exec';
+    const CLASS_SCHEDULE = Object.freeze({
+      '11': Object.freeze({
+        grade: '11',
+        label: '11 ශ්‍රේණිය',
+        time: 'පෙ.ව 8.00 - 10.00',
+        homeLabel: 'සෙනසුරාදා 11 ශ්‍රේණිය  - පෙ.ව 8.00 - 10.00',
+      }),
+      '10': Object.freeze({
+        grade: '10',
+        label: '10 ශ්‍රේණිය',
+        time: 'පෙ.ව 10.00 - 12.00',
+        homeLabel: 'සෙනසුරාදා 10 ශ්‍රේණිය  - පෙ.ව 10.00 - 12.00',
+      }),
+    });
+    const SINHALA_MONTHS = [
+      'ජනවාරි', 'පෙබරවාරි', 'මාර්තු', 'අප්‍රේල්', 'මැයි', 'ජූනි',
+      'ජූලි', 'අගෝස්තු', 'සැප්තැම්බර්', 'ඔක්තෝබර්', 'නොවැම්බර්', 'දෙසැම්බර්'
+    ];
+
+    function getTodayIsoDate() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getMonthNameFromIsoDate(isoDate) {
+      if (!isoDate || typeof isoDate !== 'string') return 'දෙසැම්බර්';
+      const parts = isoDate.split('-');
+      const monthIdx = Number(parts[1]) - 1;
+      return SINHALA_MONTHS[monthIdx] || 'දෙසැම්බර්';
+    }
+
+    function formatIsoDateDisplay(isoDate) {
+      if (!isoDate) return '';
+      const parts = isoDate.split('-');
+      if (parts.length !== 3) return isoDate;
+      const year = parts[0];
+      const monthName = SINHALA_MONTHS[Number(parts[1]) - 1] || parts[1];
+      const day = Number(parts[2]);
+      return `${year} ${monthName} ${day}`;
+    }
+
+    function formatRs(amount) {
+      const num = Number(amount) || 0;
+      const hasDecimals = Math.abs(num % 1) > 0.0001;
+      return 'Rs.' + num.toLocaleString('en-US', {
+        minimumFractionDigits: hasDecimals ? 2 : 0,
+        maximumFractionDigits: 2,
+      });
+    }
+
+    const DEFAULT_DATA = {
+      adminPin: ADMIN_PIN_DEFAULT,
+      showStudentFeeStatus: false,
+      sheetConfig: {
+        webAppUrl: DEFAULT_SHEET_WEBAPP_URL,
+        liveSyncEnabled: true,
+        lastSyncAt: null,
+        lastSyncStatus: 'idle',
+        lastSyncMessage: 'සෑම 1 min වරක්ම Live Sync වේ (වෙනස්කම් සිදු කළ විටද සුරැකේ).',
+      },
+      months: SINHALA_MONTHS,
+      exams: [
+        { id: 't1_p1', term: 1, name: '1 වාරය - 1 වන පේපරය' },
+        { id: 't1_p2', term: 1, name: '1 වාරය - 2 වන පේපරය' },
+        { id: 't1_p3', term: 1, name: '1 වාරය - 3 වන පේපරය' },
+        { id: 't2_p1', term: 2, name: '2 වාරය - 1 වන පේපරය' },
+        { id: 't2_p2', term: 2, name: '2 වාරය - 2 වන පේපරය' },
+        { id: 't2_p3', term: 2, name: '2 වාරය - 3 වන පේපරය' },
+        { id: 't3_p1', term: 3, name: '3 වාරය - 1 වන පේපරය' },
+        { id: 't3_p2', term: 3, name: '3 වාරය - 2 වන පේපරය' },
+        { id: 't3_p3', term: 3, name: '3 වාරය - 3 වන පේපරය' },
+      ],
+      students: [
+        {
+          id: 'STU-1001',
+          name: 'කවිඳු රත්නායක',
+          grade: '10',
+          parentContact: '071-4528910',
+          freeCard: false,
+          attendanceByDate: { '2026-12-07': true },
+          feeByDate: { '2026-12-07': true },
+          attendance: { 'දෙසැම්බර්': [true, true, null, null] },
+          feeDays: { 'දෙසැම්බර්': [true, false, null, null] },
+          fees: { 'දෙසැම්බර්': false },
+          marks: { t1_p1: 82, t1_p2: 78, t1_p3: 86 },
+        },
+        {
+          id: 'STU-1101',
+          name: 'නිමේෂා පෙරේරා',
+          grade: '11',
+          parentContact: '076-5409821',
+          freeCard: false,
+          attendanceByDate: { '2026-12-07': true },
+          feeByDate: { '2026-12-07': true },
+          attendance: { 'දෙසැම්බර්': [true, true, null, null] },
+          feeDays: { 'දෙසැම්බර්': [true, true, null, null] },
+          fees: { 'දෙසැම්බර්': true },
+          marks: { t1_p1: 89, t1_p2: 92, t1_p3: 90 },
+        },
+      ],
+    };
+
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function ensureTermPapers(examsList) {
+      const existing = Array.isArray(examsList) ? examsList.map((e) => ({ ...e })) : [];
+      const requiredTermPapers = [
+        { id: 't1_p1', term: 1, name: '1 වාරය - 1 වන පේපරය' },
+        { id: 't1_p2', term: 1, name: '1 වාරය - 2 වන පේපරය' },
+        { id: 't1_p3', term: 1, name: '1 වාරය - 3 වන පේපරය' },
+        { id: 't2_p1', term: 2, name: '2 වාරය - 1 වන පේපරය' },
+        { id: 't2_p2', term: 2, name: '2 වාරය - 2 වන පේපරය' },
+        { id: 't2_p3', term: 2, name: '2 වාරය - 3 වන පේපරය' },
+        { id: 't3_p1', term: 3, name: '3 වාරය - 1 වන පේපරය' },
+        { id: 't3_p2', term: 3, name: '3 වාරය - 2 වන පේපරය' },
+        { id: 't3_p3', term: 3, name: '3 වාරය - 3 වන පේපරය' },
+      ];
+      const merged = [...existing];
+      requiredTermPapers.forEach((reqPaper) => {
+        const found = merged.find((item) => item.id === reqPaper.id || item.name === reqPaper.name);
+        if (found) {
+          if (!found.term) found.term = reqPaper.term;
+        } else {
+          merged.push(reqPaper);
+        }
+      });
+      return merged.map((item) => {
+        let termNum = Number(item.term);
+        if (![1, 2, 3].includes(termNum)) {
+          const text = String(item.name || '');
+          if (text.includes('2') || text.includes('දෙවන')) termNum = 2;
+          else if (text.includes('3') || text.includes('තුන්වන')) termNum = 3;
+          else termNum = 1;
+        }
+        return { ...item, term: termNum };
+      });
+    }
+
+    function normalizeData(rawObj) {
+      const base = deepClone(DEFAULT_DATA);
+      const parsed = rawObj && typeof rawObj === 'object' ? rawObj : {};
+      const merged = {
+        ...base,
+        ...parsed,
+        adminPin: ADMIN_PIN_DEFAULT,
+        showStudentFeeStatus: Boolean(parsed.showStudentFeeStatus),
+        sheetConfig: {
+          ...base.sheetConfig,
+          ...(parsed.sheetConfig || {}),
+        },
+        months: Array.isArray(parsed.months) && parsed.months.length > 0 ? parsed.months : base.months,
+        exams: ensureTermPapers(Array.isArray(parsed.exams) ? parsed.exams : base.exams),
+        students: Array.isArray(parsed.students) ? parsed.students : base.students,
+      };
+      if (!merged.sheetConfig.webAppUrl || !merged.sheetConfig.webAppUrl.trim() || !merged.sheetConfig.webAppUrl.startsWith('https://script.google.com/')) {
+        merged.sheetConfig.webAppUrl = DEFAULT_SHEET_WEBAPP_URL;
+        merged.sheetConfig.liveSyncEnabled = true;
+      }
+      merged.students = merged.students.map((stu) => ({
+        ...stu,
+        freeCard: Boolean(stu.freeCard),
+        monthlyCard: Boolean(stu.monthlyCard) && !Boolean(stu.freeCard),
+        attendanceByDate: stu.attendanceByDate || {},
+        feeByDate: stu.feeByDate || {},
+        noFeeDates: stu.noFeeDates || {},
+        tuteByDate: stu.tuteByDate || {},
+        attendance: stu.attendance || {},
+        feeDays: stu.feeDays || {},
+        fees: stu.fees || {},
+        marks: stu.marks || {},
+      }));
+      return merged;
+    }
+
+    function loadClassData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const fresh = normalizeData(DEFAULT_DATA);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+          return fresh;
+        }
+        return normalizeData(JSON.parse(raw));
+      } catch (err) {
+        return normalizeData(DEFAULT_DATA);
+      }
+    }
+
+    function saveClassData(dataToSave = state.data, options = {}) {
+      const { skipPush = false, pushReason = 'update', hasChanges = true } = options;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(dataToSave));
+        if (!skipPush && hasChanges && state.data.sheetConfig && state.data.sheetConfig.webAppUrl && state.data.sheetConfig.liveSyncEnabled) {
+          pushDataToGoogleSheet({ silent: true, reason: pushReason });
+        }
+      } catch (err) {
+        showToast('දත්ත සුරැකීමේදී දෝෂයක් ඇති විය.', 'error');
+      }
+    }
+
+    const initialDate = getTodayIsoDate();
+    const state = {
+      currentPage: 'home',
+      selectedGrade: '10',
+      currentGrade: '10',
+      activeGradeTab: '10',
+      searchInput: '',
+      searchQuery: '',
+      hasSearched: false,
+      selectedStudentId: null,
+      adminUnlocked: false,
+      adminTab: 'attendance',
+      adminGradeFilter: '10',
+      adminSelectedDate: initialDate,
+      adminSelectedMonth: getMonthNameFromIsoDate(initialDate),
+      adminSelectedTerm: 'all',
+      adminSelectedExamId: 't1_p1',
+      data: loadClassData(),
+      isSyncing: false,
+      liveSyncTimerId: null,
+    };
+
+    function getSheetUrl() {
+      return (state.data.sheetConfig && state.data.sheetConfig.webAppUrl ? state.data.sheetConfig.webAppUrl : '').trim();
+    }
+
+    function stopLiveSyncInterval() {
+      if (state.liveSyncTimerId !== null) {
+        clearInterval(state.liveSyncTimerId);
+        state.liveSyncTimerId = null;
+      }
+    }
+
+    function startLiveSyncInterval() {
+      stopLiveSyncInterval();
+      const url = getSheetUrl();
+      if (!url || !state.data.sheetConfig.liveSyncEnabled) return;
+      state.liveSyncTimerId = setInterval(() => {
+        pullDataFromGoogleSheet({ silent: true });
+      }, LIVE_SYNC_INTERVAL_MS);
+    }
+
+    async function pushDataToGoogleSheet(opts = {}) {
+      const { silent = false, reason = 'update' } = opts;
+      const url = getSheetUrl();
+      if (!url) return false;
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'sync', reason, sentAt: new Date().toISOString(), data: state.data }),
+        });
+        if (!silent) showToast('Google Sheet වෙත සාර්ථකව Push කරන ලදී.');
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    async function pullDataFromGoogleSheet(opts = {}) {
+      const { silent = false } = opts;
+      const url = getSheetUrl();
+      if (!url) return false;
+      try {
+        const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+        if (!res.ok) return false;
+        const json = await res.json();
+        if (json && json.ok && json.data) {
+          const remote = normalizeData(json.data);
+          remote.adminPin = ADMIN_PIN_DEFAULT;
+          state.data = remote;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+          if (!silent) showToast('Google Sheet දත්ත යාවත්කාලීන විය.');
+          render();
+        }
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-lg text-xs sm:text-sm font-semibold text-white ${
+        type === 'error' ? 'bg-rose-700 border-rose-800' : 'bg-indigo-700 border-indigo-900'
+      }`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 2800);
+    }
+
+    function getGradeLabel(grade) {
+      return CLASS_SCHEDULE[grade === '11' ? '11' : '10'].label;
+    }
+
+    function getGradeScheduleText(grade) {
+      const item = CLASS_SCHEDULE[grade === '11' ? '11' : '10'];
+      return `${item.label} - ${item.time}`;
+    }
+
+    function syncGradeSelection(grade) {
+      const normalized = grade === '11' ? '11' : '10';
+      state.selectedGrade = normalized;
+      state.currentGrade = normalized;
+      state.activeGradeTab = normalized;
+      return normalized;
+    }
+
+    function openHomePage() {
+      state.currentPage = 'home';
+      updateNavStyles();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openGradeSelection() {
+      if (state.adminUnlocked) {
+        showToast('ශ්‍රේණි තේරීමට පළමුව Admin පැනලයෙන් Logout වන්න.', 'error');
+        state.currentPage = 'admin';
+        updateNavStyles();
+        render();
+        return;
+      }
+      state.currentPage = 'grade';
+      updateNavStyles();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navigateTo(page) {
+      state.currentPage = page;
+      updateNavStyles();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateNavStyles() {
+      const header = document.getElementById('main-header');
+      const footer = document.getElementById('main-footer');
+      const backBtn = document.getElementById('header-back-btn');
+      const navStudent = document.getElementById('nav-student');
+      const navAdmin = document.getElementById('nav-admin');
+
+      if (header) header.style.display = state.currentPage === 'home' || state.currentPage === 'grade' ? 'none' : '';
+      if (backBtn) backBtn.style.display = state.currentPage === 'admin' || state.adminUnlocked ? 'none' : '';
+      if (footer) footer.style.display = state.currentPage === 'home' ? 'none' : '';
+      if (navStudent && navAdmin) {
+        navStudent.style.display = state.adminUnlocked ? 'none' : '';
+      }
+    }
+
+    function openStudentView(grade = '10') {
+      if (state.adminUnlocked) {
+        showToast('ශිෂ්‍ය තොරතුරු බැලීමට පළමුව Admin පැනලයෙන් Logout වන්න.', 'error');
+        state.currentPage = 'admin';
+        updateNavStyles();
+        render();
+        return;
+      }
+      syncGradeSelection(grade);
+      state.searchInput = '';
+      state.searchQuery = '';
+      state.hasSearched = false;
+      state.selectedStudentId = null;
+      state.currentPage = 'student';
+      updateNavStyles();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderHomePage() {
+      return `
+        <section class="min-h-[85vh] w-full flex flex-col items-center justify-center text-center px-2 sm:px-6 lg:px-10 py-6">
+          <div class="w-full max-w-4xl lg:max-w-5xl bg-white/10 backdrop-blur-sm rounded-3xl border-2 border-white/25 shadow-2xl p-8 sm:p-12 lg:p-16 space-y-7">
+            <div class="mx-auto w-36 h-36 sm:w-44 sm:h-44 lg:w-52 lg:h-52 rounded-3xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-500 p-1 shadow-lg">
+              <div class="w-full h-full rounded-[20px] bg-gradient-to-br from-amber-50 via-white to-cyan-50 flex items-center justify-center">
+                <svg viewBox="0 0 180 180" class="w-28 h-28 sm:w-32 sm:h-32 lg:w-40 lg:h-40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="90" cy="90" r="78" fill="#ffffff" fill-opacity="0.96" stroke="#4f46e5" stroke-width="2.5" stroke-dasharray="5 5" />
+                  <path d="M42 132H138" stroke="#1e1b4b" stroke-width="5" stroke-linecap="round" />
+                  <path d="M50 124H130" stroke="#0891b2" stroke-width="4" stroke-linecap="round" />
+                  <rect x="58" y="76" width="12" height="46" rx="2" fill="#4f46e5" />
+                  <rect x="84" y="76" width="12" height="46" rx="2" fill="#06b6d4" />
+                  <rect x="110" y="76" width="12" height="46" rx="2" fill="#f59e0b" />
+                  <polygon points="90,42 44,72 136,72" fill="#7c3aed" />
+                  <circle cx="90" cy="60" r="5" fill="#fef08a" />
+                </svg>
+              </div>
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white drop-shadow-md tracking-tight leading-snug">
+              ජදුර ඉතිහාසය පන්තිය
+            </h1>
+
+            <div class="pt-1">
+              <button
+                type="button"
+                onclick="openGradeSelection()"
+                class="w-full sm:w-auto min-w-[240px] lg:min-w-[300px] px-10 py-4 lg:py-5 rounded-2xl bg-gradient-to-r from-indigo-600 via-fuchsia-600 to-cyan-600 hover:from-indigo-700 hover:via-fuchsia-700 hover:to-cyan-700 text-white font-extrabold text-base sm:text-lg lg:text-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all cursor-pointer"
+              >
+                පිවිසෙන්න
+              </button>
+            </div>
+
+            <p class="text-sm sm:text-base lg:text-lg font-extrabold text-indigo-950 bg-gradient-to-r from-amber-100 via-cyan-100 to-indigo-100 inline-block px-5 py-2 rounded-full border border-indigo-200">
+              පැමිණීම සහ වාර පරීක්ෂණය ලකුණු
+            </p>
+
+            <div id="home-class-schedule" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto pt-1 text-xs sm:text-sm font-extrabold">
+              <div class="px-4 py-3 rounded-2xl bg-white/95 text-indigo-950 border border-indigo-200 shadow-sm">
+                සෙනසුරාදා 11 ශ්‍රේණිය  - පෙ.ව 8.00 - 10.00
+              </div>
+              <div class="px-4 py-3 rounded-2xl bg-white/95 text-cyan-950 border border-cyan-200 shadow-sm">
+                සෙනසුරාදා 10 ශ්‍රේණිය  - පෙ.ව 10.00 - 12.00
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderGradeSelectionPage() {
+      return `
+        <section class="min-h-[82vh] w-full flex flex-col items-center justify-center text-center px-2 sm:px-6 lg:px-10 py-6">
+          <div class="w-full max-w-3xl lg:max-w-4xl bg-gradient-to-br from-white/95 via-indigo-50/95 to-amber-50/90 backdrop-blur rounded-3xl border-2 border-indigo-300 shadow-xl p-7 sm:p-11 lg:p-14 space-y-7">
+            <div class="flex items-center justify-start">
+              <button
+                type="button"
+                onclick="openHomePage()"
+                class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-300 to-yellow-200 text-indigo-950 border border-amber-400 hover:from-amber-400 hover:to-yellow-300 transition-all cursor-pointer shadow-2xs"
+              >
+                ← මුල් පිටුවට
+              </button>
+            </div>
+
+            <div class="space-y-2 pt-2">
+              <span class="inline-block text-xs sm:text-sm font-extrabold text-indigo-950 bg-gradient-to-r from-cyan-200 via-indigo-200 to-amber-200 border border-indigo-300 px-4 py-1.5 rounded-full">
+                ජදුර ඉතිහාසය පන්තිය
+              </span>
+              <h2 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900">
+                ඔබගේ දරුවාගේ ශ්‍රේණිය තෝරන්න
+              </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 lg:gap-7 pt-2">
+              <button
+                type="button"
+                onclick="openStudentView('10')"
+                class="py-6 lg:py-8 px-8 rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 hover:from-indigo-700 hover:via-violet-700 hover:to-fuchsia-700 text-white font-extrabold text-lg lg:text-2xl shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all cursor-pointer flex flex-col items-center gap-1.5"
+              >
+                <span>10 ශ්‍රේණිය</span>
+                <span class="text-xs sm:text-sm font-bold text-amber-100">${escapeHtml(CLASS_SCHEDULE['10'].time)}</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="openStudentView('11')"
+                class="py-6 lg:py-8 px-8 rounded-2xl bg-gradient-to-br from-cyan-500 via-teal-600 to-emerald-600 hover:from-cyan-600 hover:via-teal-700 hover:to-emerald-700 text-white font-extrabold text-lg lg:text-2xl shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all cursor-pointer flex flex-col items-center gap-1.5"
+              >
+                <span>11 ශ්‍රේණිය</span>
+                <span class="text-xs sm:text-sm font-bold text-cyan-100">${escapeHtml(CLASS_SCHEDULE['11'].time)}</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderStudentView() {
+      const selectedGrade = state.selectedGrade === '11' ? '11' : '10';
+      const gradeStudents = (state.data.students || []).filter((s) => s.grade === selectedGrade);
+      const q = (state.searchQuery || '').trim().toLowerCase();
+      const matched = state.hasSearched && q ? gradeStudents.filter((s) => s.name.trim().toLowerCase() === q) : [];
+      const activeStudent = matched[0] || null;
+
+      return `
+        <section class="space-y-6">
+          <div class="bg-white/95 backdrop-blur rounded-3xl border border-indigo-200 p-5 sm:p-7 shadow-sm space-y-5">
+            <div>
+              <span class="inline-block text-xs font-extrabold text-cyan-900 bg-cyan-100 border border-cyan-200 px-3 py-1 rounded-full mb-1.5">
+                ${escapeHtml(getGradeScheduleText(selectedGrade))}
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                ${escapeHtml(getGradeLabel(selectedGrade))} ශිෂ්‍ය තොරතුරු
+              </h2>
+            </div>
+
+            <form onsubmit="executeStudentSearch(event)" class="flex flex-col sm:flex-row gap-3">
+              <input
+                id="student-search-input"
+                type="text"
+                value="${escapeHtml(state.searchInput)}"
+                oninput="state.searchInput = this.value"
+                placeholder="දරුවාගේ නම ඇතුළත් කරන්න"
+                class="flex-1 px-4 py-3.5 rounded-2xl border border-indigo-300 outline-none text-sm sm:text-base font-medium bg-indigo-50/40"
+              />
+              <button
+                type="submit"
+                class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-600 to-teal-600 text-white font-extrabold text-sm sm:text-base cursor-pointer"
+              >
+                Search
+              </button>
+            </form>
+          </div>
+          ${
+            activeStudent
+              ? `<div class="bg-white rounded-3xl border border-indigo-200 p-6 shadow-md space-y-2">
+                  <div class="text-xs font-extrabold text-indigo-800">${escapeHtml(getGradeScheduleText(activeStudent.grade))}</div>
+                  <h3 class="text-xl font-extrabold text-slate-900">${escapeHtml(activeStudent.name)}</h3>
+                  <p class="text-sm text-slate-600">ශිෂ්‍ය අංකය: ${escapeHtml(activeStudent.id)}</p>
+                </div>`
+              : state.hasSearched
+              ? `<div class="bg-white/95 rounded-3xl border border-rose-200 p-6 text-center text-sm font-semibold text-rose-800">
+                  "${escapeHtml(state.searchQuery)}" යන නමින් ශිෂ්‍යයෙකු හමු නොවීය.
+                </div>`
+              : ''
+          }
+        </section>
+      `;
+    }
+
+    function executeStudentSearch(e) {
+      if (e) e.preventDefault();
+      state.searchQuery = (state.searchInput || '').trim();
+      state.hasSearched = true;
+      render();
+    }
+
+    function renderAdminView() {
+      if (!state.adminUnlocked) {
+        return `
+          <section class="max-w-md mx-auto py-8">
+            <div class="bg-white rounded-3xl border border-indigo-200 p-6 sm:p-8 shadow-md space-y-5">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 text-center">Admin පිවිසුම</h2>
+              <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••" class="w-full px-4 py-3 rounded-2xl border border-indigo-300 text-center text-lg tracking-widest font-bold bg-indigo-50/40" />
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-600 text-white font-extrabold text-sm cursor-pointer">Login</button>
+              </form>
+            </div>
+          </section>
+        `;
+      }
+      return `
+        <section class="bg-white rounded-3xl border border-indigo-200 p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xl font-extrabold text-slate-900">Admin පුවරුව</h2>
+            <button type="button" onclick="state.adminUnlocked = false; openHomePage();" class="px-4 py-2 rounded-xl bg-rose-100 text-rose-800 text-xs font-bold cursor-pointer">Logout</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm font-bold">
+            <div class="p-3 rounded-2xl bg-cyan-50 border border-cyan-200">${escapeHtml(CLASS_SCHEDULE['11'].homeLabel)}</div>
+            <div class="p-3 rounded-2xl bg-indigo-50 border border-indigo-200">${escapeHtml(CLASS_SCHEDULE['10'].homeLabel)}</div>
+          </div>
+        </section>
+      `;
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const input = document.getElementById('admin-pin-input');
+      if (input && input.value.trim() === (state.data.adminPin || ADMIN_PIN_DEFAULT)) {
+        state.adminUnlocked = true;
+        state.currentPage = 'admin';
+        updateNavStyles();
+        render();
+      } else {
+        showToast('වැරදි PIN අංකයකි.', 'error');
+      }
+    }
+
+    function render() {
+      const root = document.getElementById('app-root');
+      if (!root) return;
+      updateNavStyles();
+      if (state.currentPage === 'home') root.innerHTML = renderHomePage();
+      else if (state.currentPage === 'grade') root.innerHTML = renderGradeSelectionPage();
+      else if (state.currentPage === 'admin') root.innerHTML = renderAdminView();
+      else root.innerHTML = renderStudentView();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      render();
+      startBackgroundSlideshow();
+      startSnowfallEffect();
+      startLiveSyncInterval();
+    });
+
+    function startSnowfallEffect() {
+      const layer = document.getElementById('snowfall-layer');
+      if (!layer) return;
+      layer.innerHTML = '';
+      const count = window.innerWidth < 640 ? 35 : 65;
+      for (let i = 0; i < count; i += 1) {
+        const flake = document.createElement('span');
+        flake.className = 'snowflake';
+        const size = (Math.random() * 5 + 3).toFixed(1);
+        flake.style.width = `${size}px`;
+        flake.style.height = `${size}px`;
+        flake.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+        flake.style.opacity = (Math.random() * 0.55 + 0.4).toFixed(2);
+        flake.style.animationDuration = `${(Math.random() * 8 + 7).toFixed(2)}s`;
+        flake.style.animationDelay = `${(Math.random() * -12).toFixed(2)}s`;
+        flake.style.setProperty('--drift', `${Math.round((Math.random() - 0.5) * 90)}px`);
+        layer.appendChild(flake);
+      }
+    }
+
+    let bgSlideIndex = 0;
+    let bgSlideshowTimerId = null;
+
+    function startBackgroundSlideshow() {
+      if (bgSlideshowTimerId !== null) clearInterval(bgSlideshowTimerId);
+      const container = document.getElementById('bg-slideshow-layer');
+      if (!container) return;
+      const slides = Array.from(container.querySelectorAll('.sigiriya-bg-img'));
+      if (slides.length <= 1) return;
+      bgSlideshowTimerId = setInterval(() => {
+        const available = slides.filter((img) => img.dataset.broken !== '1');
+        if (available.length === 0) return;
+        slides.forEach((img) => img.classList.remove('is-active'));
+        bgSlideIndex = (bgSlideIndex + 1) % available.length;
+        available[bgSlideIndex].classList.add('is-active');
+      }, 6000);
+    }
+  </script>
+</body>
+</html>
